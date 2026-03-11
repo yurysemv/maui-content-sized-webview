@@ -1,5 +1,6 @@
 using Android.Webkit;
 using Java.Interop;
+using System.Globalization;
 
 namespace SizeWebViewToContent.Handlers;
 
@@ -61,8 +62,8 @@ public class ContentSizeObserverBridge : Java.Lang.Object
         if (data == null || !_weakHandler.TryGetTarget(out var handler)) return;
         var sizeParts = data.Split('|');
         if (sizeParts.Length != 2 ||
-            !double.TryParse(sizeParts[0], out var width) ||
-            !double.TryParse(sizeParts[1], out var height)) return;
+            !double.TryParse(sizeParts[0], CultureInfo.InvariantCulture, out var width) ||
+            !double.TryParse(sizeParts[1], CultureInfo.InvariantCulture, out var height)) return;
 
         if (width == _contentWidth && height == _contentHeight)
         {
